@@ -1,0 +1,35 @@
+[project]
+name = "jarvis-ml-sidecar"
+version = "0.1.0"
+description = "JARVIS local ML sidecar: document parsing (Docling/MarkItDown) and the local voice pipeline (Pipecat + faster-whisper + Piper)."
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn>=0.32",
+  "python-multipart>=0.0.12",
+  "markitdown>=0.0.1a3",
+]
+
+[project.optional-dependencies]
+# Docling pulls heavy models; MarkItDown alone is the light default.
+full = ["docling>=2.0"]
+# Local voice stack (machine-only; large wheels + models). STT and TTS run
+# locally in every mode — only recognised text reaches a cloud LLM.
+voice = [
+  "pipecat-ai>=0.0.40",
+  "faster-whisper>=1.0",
+  "piper-tts>=1.2",
+  "onnxruntime>=1.17",
+  "openwakeword>=0.6",
+  # Pipecat's LocalAudioTransport (mic + speaker in the sidecar, ADR-0006).
+  "pyaudio>=0.2.14",
+]
+# Optional: run Whisper on an NVIDIA GPU (CTranslate2 needs cuBLAS 12; the
+# sidecar falls back to CPU without it). Large download.
+gpu = ["nvidia-cublas-cu12>=12.4,<12.9; sys_platform != 'darwin'"]  # 12.9+ has no Windows wheel
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[tool.uv]
+package = true

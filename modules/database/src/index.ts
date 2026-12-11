@@ -1,0 +1,24 @@
+export type { Queryable, PoolLike, QueryResultLike } from './queryable.ts';
+export { Database } from './session.ts';
+export type { SessionContext } from './session.ts';
+export { applyMigrations, listMigrations } from './migrate.ts';
+export { ProviderConnectionRepository } from './repositories/provider-connections.ts';
+export type { NewConnection } from './repositories/provider-connections.ts';
+export { RequestLogRepository, routingRecorderFor, spendLedgerFor, usageSummary } from './repositories/request-logs.ts';
+export type { UsageRow, UsageSummary } from './repositories/request-logs.ts';
+export { PgSecretRepository } from './repositories/secrets.ts';
+export { plainClip } from './repositories/core.ts';
+export { UserRepository, WorkspaceRepository, AiSettingsRepository, ConversationRepository, AuditRepository } from './repositories/core.ts';
+export type { Workspace, WorkspaceType, CoreWorkspaceType, AiSettingsRow, StoredMessage, NewMessage, MessageKind, MessageRole, Trust, ChatChain, ChatSegment, HistoryCursor, HistoryConversation, HistoryItem, HistoryPage, ChatListItem } from './repositories/core.ts';
+export { seedCatalog, seedCatalogFromFile, parseCatalogSeed } from './seed-catalog.ts';
+export type { CatalogSeedEntry } from './seed-catalog.ts';
+export { MemoryRepository } from './repositories/memories.ts';
+export { FileRepository } from './repositories/files.ts';
+export { scopedMemoryRepo, scopedFileRepo } from './repositories/scoped.ts';
+export { IntegrationAccountRepository, scopedAccountRepo } from './repositories/integration-accounts.ts';
+export { TaskRepository, scopedTaskRepo } from './repositories/tasks.ts';
+export { scopedAttachmentRepo } from './repositories/attachments.ts';
+export { scopedResearchRepo } from './repositories/research.ts';
+export { scopedDevRepo } from './repositories/dev-tasks.ts';
+export { scopedNoticeRepo } from './repositories/notifications.ts';
+

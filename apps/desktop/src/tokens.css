@@ -1,0 +1,88 @@
+/*
+ * JARVIS design tokens (UI/UX spec v1.0): premium dark, subtle futurism, electric cyan used sparingly.
+ * Components use the semantic names; the short legacy names below point at them so older screens follow the same palette.
+ */
+:root {
+  /* Surfaces */
+  --background-primary: #0b1018;
+  --background-secondary: #0e1622;
+  --surface-primary: #111a27;
+  --surface-secondary: #172334;
+  --surface-tertiary: #1c2b3e;
+  --border-subtle: #243448;
+  --border-strong: #344b63;
+
+  /* Text */
+  --text-primary: #edf4fb;
+  --text-secondary: #a6b6c8;
+  --text-muted: #788ca2;
+  --text-disabled: #526174;
+
+  /* Brand (cyan: actions and the current selection only) */
+  --brand-primary: #25bce8;
+  --brand-hover: #48ccf0;
+  --brand-pressed: #1598c1;
+  --brand-subtle: #112b3b;
+  --brand-border: #20516a;
+  --brand-secondary: #5487ff;
+  --brand-ink: #04222d;
+
+  /* Status: each colour keeps one meaning everywhere; cyan is never success, warning or error */
+  --status-success: #28b982;
+  --status-warning: #e6a746;
+  --status-danger: #e65d69;
+  --status-info: #549bdb;
+  --status-info-ring: rgba(84, 155, 219, 0.45);
+  --status-neutral: #8293a7;
+
+  /* Type */
+  --font-sans: 'Geist', 'Inter', 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  --font-mono: 'Geist Mono', 'Cascadia Mono', ui-monospace, Consolas, monospace;
+  --fs-display: 32px; --fs-h1: 28px; --fs-h2: 22px; --fs-h3: 18px; --fs-h4: 16px;
+  --fs-body-lg: 16px; --fs-body: 14px; --fs-small: 13px; --fs-label: 12px; --fs-caption: 11px;
+
+  /* Space (4px base), shape, depth, motion */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px;
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --ring: 0 0 0 2px var(--background-primary), 0 0 0 4px var(--brand-primary);
+  --glow: 0 0 0 1px var(--brand-border), 0 0 18px rgba(37, 188, 232, 0.14);
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 120ms; --dur: 200ms;
+
+  /* Progress bar (startup screen) */
+  --progress-h: 6px;
+  --progress-track: var(--surface-tertiary);
+
+  /* Counts on the navigation: solid amber means "needs your action"; outlined means "for your information" */
+  --bubble-h: 20px; --bubble-h-compact: 18px;
+  --bubble-cyan: var(--brand-hover);
+  --bubble-neutral: var(--text-secondary);
+  --bubble-ring: rgba(166, 182, 200, 0.55);
+  --bubble-ring-selected: rgba(72, 204, 240, 0.45);
+  --bubble-divider: rgba(166, 182, 200, 0.3);
+  --bubble-action-bg: var(--status-warning);
+  --bubble-action-fg: #1a1205;
+
+  /* Layout */
+  --sidebar-w: 232px;
+  --rail-w: 80px;
+  --page-max: 1120px;
+  --touch: 44px;
+
+  /* Legacy names used by existing screens */
+  --bg: var(--background-primary);
+  --panel: var(--surface-primary);
+  --panel-2: var(--surface-secondary);
+  --border: var(--border-subtle);
+  --text: var(--text-primary);
+  --muted: var(--text-secondary);
+  --accent: var(--brand-primary);
+  --accent-ink: var(--brand-ink);
+  --ok: var(--status-success);
+  --bad: var(--status-danger);
+  --warn: var(--status-warning);
+
+  color-scheme: dark;
+}

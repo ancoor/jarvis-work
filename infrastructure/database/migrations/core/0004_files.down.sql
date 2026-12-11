@@ -1,0 +1,3 @@
+BEGIN;
+DROP TABLE IF EXISTS file_chunks, files CASCADE;
+COMMIT;

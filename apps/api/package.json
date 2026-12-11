@@ -1,0 +1,34 @@
+{
+  "name": "@jarvis/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file-if-exists=../../.env --experimental-strip-types --watch src/main.ts",
+    "start": "node --env-file-if-exists=../../.env --experimental-strip-types src/main.ts",
+    "test": "node --experimental-strip-types --test \"test/**/*.test.ts\"",
+    "test:integration": "node --env-file-if-exists=../../.env --experimental-strip-types --test --test-concurrency=1 \"test/active-model-integration.test.ts\" \"test/chat-continuity-integration.test.ts\" \"test/chat-context-integration.test.ts\" \"test/*signin.test.ts\"",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@jarvis/ai-provider-manager": "workspace:*",
+    "@jarvis/backup": "workspace:*",
+    "@jarvis/capability": "workspace:*",
+    "@jarvis/contracts": "workspace:*",
+    "@jarvis/database": "workspace:*",
+    "@jarvis/files": "workspace:*",
+    "@jarvis/local-llm": "workspace:*",
+    "@jarvis/memory": "workspace:*",
+    "@jarvis/secrets": "workspace:*",
+    "@jarvis/tool-gateway": "workspace:*",
+    "@jarvis/tasks": "workspace:*",
+    "@jarvis/research": "workspace:*",
+    "@jarvis/inbox": "workspace:*",
+    "@jarvis/notifications": "workspace:*",
+    "@jarvis/dev-workforce": "workspace:*",
+    "pg": "^8.13.0"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.11.0"
+  }
+}

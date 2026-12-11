@@ -1,0 +1,32 @@
+{
+  "name": "@jarvis/database",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./migration-sets": "./src/migration-sets.ts"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test \"test/**/*.test.ts\"",
+    "test:integration": "node --env-file-if-exists=../../.env --experimental-strip-types --test --test-concurrency=1 \"test/integration/**/*.test.ts\"",
+    "migrate": "node --env-file-if-exists=../../.env --experimental-strip-types scripts/migrate.ts",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@jarvis/ai-provider-manager": "workspace:*",
+    "@jarvis/contracts": "workspace:*",
+    "@jarvis/files": "workspace:*",
+    "@jarvis/memory": "workspace:*",
+    "@jarvis/secrets": "workspace:*",
+    "@jarvis/tool-gateway": "workspace:*",
+    "@jarvis/tasks": "workspace:*",
+    "@jarvis/research": "workspace:*",
+    "@jarvis/notifications": "workspace:*",
+    "@jarvis/dev-workforce": "workspace:*",
+    "pg": "^8.13.0"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.11.0"
+  }
+}

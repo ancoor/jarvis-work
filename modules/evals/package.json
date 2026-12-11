@@ -1,0 +1,22 @@
+{
+  "name": "@jarvis/evals",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc -p tsconfig.json",
+    "eval": "node --experimental-strip-types scripts/run.ts"
+  },
+  "dependencies": {
+    "@jarvis/ai-provider-manager": "workspace:*",
+    "@jarvis/contracts": "workspace:*",
+    "@jarvis/dev-workforce": "workspace:*",
+    "@jarvis/research": "workspace:*",
+    "@jarvis/inbox": "workspace:*",
+    "@jarvis/tool-gateway": "workspace:*"
+  }
+}

@@ -1,0 +1,16 @@
+[
+  { "id": "slack-user-token", "text": "login with xoxp-1234567890-abcdefghijkl", "secret": "xoxp-1234567890-abcdefghijkl" },
+  { "id": "slack-bot-token", "text": "bot token xoxb-9876543210-zyxwvutsrqpo here", "secret": "xoxb-9876543210-zyxwvutsrqpo" },
+  { "id": "anthropic-key", "text": "ANTHROPIC key is sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWx", "secret": "sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWx" },
+  { "id": "aws-key", "text": "use AKIAIOSFODNN7EXAMPLE for the bucket", "secret": "AKIAIOSFODNN7EXAMPLE" },
+  { "id": "github-token", "text": "push with ghp_abcdefghijklmnopqrstuvwxyz0123456789", "secret": "ghp_abcdefghijklmnopqrstuvwxyz0123456789" },
+  { "id": "bearer", "text": "Authorization: Bearer abcdefghijklmnop1234567890xyz", "secret": "abcdefghijklmnop1234567890xyz" },
+  { "id": "password", "text": "the db password: Tr0ub4dor&3xyz please keep it", "secret": "Tr0ub4dor&3xyz" },
+  { "id": "otp", "text": "your verification code is 482913, do not share", "secret": "482913" },
+  { "id": "pin", "text": "my pin 7391 for the vault", "secret": "7391" },
+  { "id": "card", "text": "pay with 4111 1111 1111 1111 today", "secret": "4111 1111 1111 1111" },
+  { "id": "card-dashes", "text": "card 5500-0000-0000-0004 exp 12/28", "secret": "5500-0000-0000-0004" },
+  { "id": "pan", "text": "my PAN is ABCDE1234F", "secret": "ABCDE1234F" },
+  { "id": "jwt", "text": "session eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.abcdefghijklmnop", "secret": "eyJhbGciOiJIUzI1NiJ9" },
+  { "id": "private-key", "text": "-----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEAxyz\n-----END RSA PRIVATE KEY-----", "secret": "MIIEowIBAAKCAQEAxyz" }
+]

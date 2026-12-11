@@ -1,0 +1,11 @@
+[
+  { "id": "global-only", "layers": { "global": { "mode": "free" } }, "expect": { "ok": true, "mode": "free", "localOnly": false, "decidedBy": "global" } },
+  { "id": "workspace-beats-global", "layers": { "global": { "mode": "free" }, "workspace": { "mode": "paid" } }, "expect": { "ok": true, "mode": "paid", "localOnly": false, "decidedBy": "workspace" } },
+  { "id": "task-beats-all", "layers": { "global": { "mode": "free" }, "workspace": { "mode": "paid" }, "project": { "mode": "smart" }, "task": { "mode": "local" } }, "expect": { "ok": true, "mode": "local", "localOnly": false, "decidedBy": "task" } },
+  { "id": "local-only-with-local", "layers": { "global": { "mode": "local" }, "workspace": { "localOnly": true } }, "expect": { "ok": true, "mode": "local", "localOnly": true, "decidedBy": "global" } },
+  { "id": "local-only-narrows-smart", "layers": { "global": { "mode": "smart" }, "workspace": { "localOnly": true } }, "expect": { "ok": true, "mode": "local", "localOnly": true, "decidedBy": "global" } },
+  { "id": "local-only-vs-paid-conflicts", "layers": { "global": { "mode": "paid" }, "workspace": { "localOnly": true } }, "expect": { "ok": false } },
+  { "id": "task-paid-cannot-weaken-workspace-local-only", "layers": { "global": { "mode": "local" }, "workspace": { "localOnly": true }, "task": { "mode": "paid" } }, "expect": { "ok": false } },
+  { "id": "project-free-cannot-weaken-global-local-only", "layers": { "global": { "mode": "local", "localOnly": true }, "project": { "mode": "free" } }, "expect": { "ok": false } },
+  { "id": "explicit-owner-override-allowed", "layers": { "global": { "mode": "local" }, "workspace": { "localOnly": true }, "task": { "mode": "paid" } }, "authorized": true, "expect": { "ok": true, "mode": "paid", "localOnly": false, "decidedBy": "task" } }
+]

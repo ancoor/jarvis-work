@@ -1,0 +1,29 @@
+# Local PostgreSQL 16 + pgvector for development (spec 3.1; migrations need
+# pgcrypto and vector). Same image as CI's isolation job.
+#   docker compose -f infrastructure/docker-compose.yml up -d
+# Bound to loopback only. The API must NOT connect as `postgres`: superusers
+# bypass row-level security. scripts/setup.ps1 gives the `jarvis_app` role a
+# login and points JARVIS_DATABASE_URL at it.
+name: jarvis
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${JARVIS_PG_ADMIN_PASSWORD:-postgres}
+      POSTGRES_DB: jarvis
+    ports:
+      # 5433 on the host so it never collides with a native PostgreSQL on 5432.
+      - "127.0.0.1:${JARVIS_PG_PORT:-5433}:5432"
+    volumes:
+      - jarvis-pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d jarvis"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  jarvis-pg:

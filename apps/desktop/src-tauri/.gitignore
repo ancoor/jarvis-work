@@ -1,0 +1,5 @@
+# The app icons are committed so a fresh clone builds on any system (replace them with: pnpm --filter @jarvis/desktop tauri icon <logo.png>).
+target/
+icons/android/
+icons/ios/
+gen/schemas/

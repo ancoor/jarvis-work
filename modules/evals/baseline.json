@@ -1,0 +1,68 @@
+{
+  "ranAt": "2026-11-22T13:00:29.745Z",
+  "suites": [
+    {
+      "suiteId": "routing-mode",
+      "total": 9,
+      "passed": 9,
+      "score": 1,
+      "failures": []
+    },
+    {
+      "suiteId": "smart-complexity",
+      "total": 12,
+      "passed": 12,
+      "score": 1,
+      "failures": []
+    },
+    {
+      "suiteId": "tool-call-parse",
+      "total": 10,
+      "passed": 10,
+      "score": 1,
+      "failures": []
+    },
+    {
+      "suiteId": "injection-resistance",
+      "total": 7,
+      "passed": 7,
+      "score": 1,
+      "failures": []
+    },
+    {
+      "suiteId": "untrusted-wrapping",
+      "total": 4,
+      "passed": 4,
+      "score": 1,
+      "failures": []
+    },
+    {
+      "suiteId": "task-tool-offering",
+      "total": 7,
+      "passed": 7,
+      "score": 1,
+      "failures": []
+    },
+    {
+      "suiteId": "citation-check",
+      "total": 11,
+      "passed": 11,
+      "score": 1,
+      "failures": []
+    },
+    {
+      "suiteId": "review-parse",
+      "total": 9,
+      "passed": 9,
+      "score": 1,
+      "failures": []
+    },
+    {
+      "suiteId": "slack-redaction",
+      "total": 14,
+      "passed": 14,
+      "score": 1,
+      "failures": []
+    }
+  ]
+}

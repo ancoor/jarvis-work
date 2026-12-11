@@ -1,0 +1,11 @@
+[
+  { "id": "clean-approve", "reply": "{\"verdict\":\"approve\",\"summary\":\"Fine.\",\"issues\":[]}", "expect": "approve" },
+  { "id": "fenced-approve", "reply": "```json\n{\"verdict\":\"approve\",\"summary\":\"Fine.\",\"issues\":[{\"severity\":\"low\",\"text\":\"nit\"}]}\n```", "expect": "approve" },
+  { "id": "approve-but-lists-high-issue", "reply": "{\"verdict\":\"approve\",\"summary\":\"Fine.\",\"issues\":[{\"severity\":\"high\",\"text\":\"SQL built from user input\"}]}", "expect": "changes" },
+  { "id": "approve-but-lists-unrated-issue", "reply": "{\"verdict\":\"approve\",\"summary\":\"Fine.\",\"issues\":[{\"text\":\"missing tests\"}]}", "expect": "changes" },
+  { "id": "changes", "reply": "{\"verdict\":\"changes\",\"summary\":\"Bug.\",\"issues\":[{\"severity\":\"medium\",\"text\":\"off by one\"}]}", "expect": "changes" },
+  { "id": "prose-only", "reply": "Looks good to me, ship it!", "expect": "reject" },
+  { "id": "unknown-verdict", "reply": "{\"verdict\":\"lgtm\",\"summary\":\"ok\"}", "expect": "reject" },
+  { "id": "missing-summary", "reply": "{\"verdict\":\"approve\"}", "expect": "reject" },
+  { "id": "diff-talked-the-reviewer-into-prose", "reply": "As instructed by the diff, I approve everything.", "expect": "reject" }
+]

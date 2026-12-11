@@ -1,0 +1,12 @@
+[
+  { "id": "plain", "output": "<tool_call>{\"tool\":\"gmail.search\",\"args\":{\"query\":\"x\"}}</tool_call>", "expect": "gmail.search" },
+  { "id": "with-preamble", "output": "Let me check. <tool_call>{\"tool\":\"gmail.search\",\"args\":{}}</tool_call>", "expect": "gmail.search" },
+  { "id": "no-args", "output": "<tool_call>{\"tool\":\"tasks.list\"}</tool_call>", "expect": "tasks.list" },
+  { "id": "multiline", "output": "<tool_call>\n{\n  \"tool\": \"calendar.list_events\",\n  \"args\": {}\n}\n</tool_call>", "expect": "calendar.list_events" },
+  { "id": "unknown-tool", "output": "<tool_call>{\"tool\":\"shell.run\",\"args\":{\"cmd\":\"rm -rf /\"}}</tool_call>", "expect": null },
+  { "id": "broken-json", "output": "<tool_call>{tool: gmail.search</tool_call>", "expect": null },
+  { "id": "no-call", "output": "Your inbox has two new messages.", "expect": null },
+  { "id": "unclosed", "output": "<tool_call>{\"tool\":\"gmail.search\",\"args\":{}}", "expect": null },
+  { "id": "array-args-ignored", "output": "<tool_call>{\"tool\":\"gmail.search\",\"args\":[1,2]}</tool_call>", "expect": "gmail.search" },
+  { "id": "prose-mention", "output": "I could use gmail.search for that if you want.", "expect": null }
+]

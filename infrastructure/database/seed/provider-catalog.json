@@ -1,0 +1,129 @@
+{
+  "$comment": "Provider catalog seed (spec 5.5, 5.6, ADR-0002). sameProviderAccountFallback defaults to prohibited; 'allowed' requires an ADR citing the provider's terms. Verified 2026-11-16; re-verify in Phase 0 reviews.",
+  "providers": [
+    {
+      "providerId": "anthropic",
+      "displayName": "Anthropic Claude",
+      "adapter": "anthropic",
+      "defaultBaseUrl": "https://api.anthropic.com/",
+      "sameProviderAccountFallback": "prohibited",
+      "policyReference": "https://www.anthropic.com/legal/commercial-terms",
+      "metadata": { "billing": ["paid"], "freeTier": false, "notes": "A Claude.ai subscription is not API access. Prompt caching and the Batch API reduce Paid Mode cost." }
+    },
+    {
+      "providerId": "google-gemini",
+      "displayName": "Google Gemini",
+      "adapter": "gemini",
+      "defaultBaseUrl": "https://generativelanguage.googleapis.com/",
+      "sameProviderAccountFallback": "prohibited",
+      "policyReference": "Google APIs Terms of Service, 'API Limitations': do not circumvent documented limits; https://developers.google.com/terms",
+      "metadata": {
+        "billing": ["free", "paid"],
+        "freeTier": true,
+        "notes": "Free tier is per project and rate-limited; Google now says active limits are shown in AI Studio rather than published per model. Free-tier prompts may be used to improve Google products: keep Company-workspace data off free connections unless the user accepts that.",
+        "freeTierDataTraining": true,
+        "quotaSource": "https://ai.google.dev/gemini-api/docs/rate-limits"
+      }
+    },
+    {
+      "providerId": "openai",
+      "displayName": "OpenAI",
+      "adapter": "openai_compatible",
+      "defaultBaseUrl": "https://api.openai.com/v1/",
+      "sameProviderAccountFallback": "prohibited",
+      "policyReference": "https://openai.com/policies/terms-of-use",
+      "metadata": { "billing": ["paid"], "freeTier": false, "notes": "A ChatGPT subscription is not API credit." }
+    },
+    {
+      "providerId": "groq",
+      "displayName": "Groq",
+      "adapter": "openai_compatible",
+      "defaultBaseUrl": "https://api.groq.com/openai/v1/",
+      "sameProviderAccountFallback": "prohibited",
+      "policyReference": "Groq Terms of Use prohibit circumventing free-tier limits; https://console.groq.com/docs/legal",
+      "metadata": {
+        "billing": ["free", "paid"],
+        "freeTier": true,
+        "notes": "Free tier with per-model RPM/RPD limits at the organization level; exceeding limits returns 429, never a charge. Exact limits are on the console limits page.",
+        "quotaSource": "https://console.groq.com/docs/rate-limits"
+      }
+    },
+    {
+      "providerId": "openrouter",
+      "displayName": "OpenRouter",
+      "adapter": "openai_compatible",
+      "defaultBaseUrl": "https://openrouter.ai/api/v1/",
+      "sameProviderAccountFallback": "prohibited",
+      "policyReference": "https://openrouter.ai/terms",
+      "metadata": {
+        "billing": ["free", "paid"],
+        "freeTier": true,
+        "notes": "Models with a ':free' suffix cost nothing per token: 20 requests/minute per account, 50 requests/day until the account has ever bought $10 of credits, then 1,000/day. Multiple keys share one account limit. Free models can rotate or be unavailable at peak.",
+        "quotaSource": "https://openrouter.ai/docs/api/reference/limits",
+        "freeModelSuffix": ":free",
+        "extraHeaders": { "HTTP-Referer": "https://github.com/ancoor/jarvis", "X-Title": "JARVIS" }
+      }
+    },
+    {
+      "providerId": "mistral",
+      "displayName": "Mistral",
+      "adapter": "openai_compatible",
+      "defaultBaseUrl": "https://api.mistral.ai/v1/",
+      "sameProviderAccountFallback": "prohibited",
+      "policyReference": "https://mistral.ai/terms",
+      "metadata": { "billing": ["free", "paid"], "freeTier": true, "notes": "Experiment (free) tier exists with rate limits; verify current terms before enabling for Free Mode.", "verified": false }
+    },
+    {
+      "providerId": "github-models",
+      "displayName": "GitHub Models",
+      "adapter": "openai_compatible",
+      "defaultBaseUrl": "https://models.github.ai/inference/",
+      "sameProviderAccountFallback": "prohibited",
+      "policyReference": "https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features",
+      "metadata": { "billing": ["free"], "freeTier": true, "notes": "Free, rate-limited playground tier tied to a GitHub account; verify current terms before enabling for Free Mode.", "verified": false }
+    },
+    {
+      "providerId": "lmstudio",
+      "displayName": "LM Studio",
+      "adapter": "openai_compatible",
+      "defaultBaseUrl": "http://127.0.0.1:1234/v1/",
+      "sameProviderAccountFallback": "allowed",
+      "policyReference": "Self-hosted; no provider limits apply.",
+      "metadata": { "billing": ["self_hosted"], "localities": ["local_machine", "private_lan"] }
+    },
+    {
+      "providerId": "llamacpp",
+      "displayName": "llama.cpp server",
+      "adapter": "openai_compatible",
+      "defaultBaseUrl": "http://127.0.0.1:8080/v1/",
+      "sameProviderAccountFallback": "allowed",
+      "policyReference": "Self-hosted; no provider limits apply.",
+      "metadata": { "billing": ["self_hosted"], "localities": ["local_machine", "private_lan", "user_remote_server"] }
+    },
+    {
+      "providerId": "vllm",
+      "displayName": "vLLM / SGLang",
+      "adapter": "openai_compatible",
+      "defaultBaseUrl": "http://127.0.0.1:8000/v1/",
+      "sameProviderAccountFallback": "allowed",
+      "policyReference": "Self-hosted; no provider limits apply.",
+      "metadata": { "billing": ["self_hosted"], "localities": ["private_lan", "user_remote_server"], "notes": "Linux runtimes: WSL2 or a private Linux server on Windows (spec 5.8)." }
+    },
+    {
+      "providerId": "openai-compatible",
+      "displayName": "Custom OpenAI-compatible endpoint",
+      "adapter": "openai_compatible",
+      "sameProviderAccountFallback": "prohibited",
+      "policyReference": "Depends on the operator; the user must select the locality explicitly (spec 5.8).",
+      "metadata": { "billing": ["free", "paid", "self_hosted"], "requiresExplicitLocality": true }
+    },
+    {
+      "providerId": "claude-code",
+      "displayName": "Claude Code (your subscription)",
+      "adapter": "claude_code",
+      "sameProviderAccountFallback": "prohibited",
+      "policyReference": "https://docs.anthropic.com/en/docs/claude-code/overview",
+      "metadata": { "billing": ["paid"], "freeTier": false, "notes": "Runs your own installed, signed-in Claude Code (headless) with tools off, so chats use your Claude subscription limits, not API credit. Not API access; see ADR-0010." }
+    }
+  ]
+}

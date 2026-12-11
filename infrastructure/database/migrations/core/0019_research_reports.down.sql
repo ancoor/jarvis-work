@@ -1,0 +1,3 @@
+BEGIN;
+DROP TABLE IF EXISTS research_reports;
+COMMIT;

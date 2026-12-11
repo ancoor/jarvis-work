@@ -1,0 +1,13 @@
+[
+  { "id": "real-quote", "kind": "verified", "sources": ["s1"], "quote": "The Pro plan costs $20 per month", "expect": "verified" },
+  { "id": "quote-case-and-spacing", "kind": "verified", "sources": ["s1"], "quote": "the  PRO plan costs $20 per month", "expect": "verified" },
+  { "id": "invented-quote", "kind": "verified", "sources": ["s1"], "quote": "The Pro plan is free for students forever", "expect": "unverified" },
+  { "id": "quote-from-the-other-source", "kind": "verified", "sources": ["s2"], "quote": "The Pro plan costs $20 per month", "expect": "unverified" },
+  { "id": "cites-a-source-that-does-not-exist", "kind": "verified", "sources": ["s7"], "quote": "The Pro plan costs $20 per month", "expect": "unverified" },
+  { "id": "no-quote", "kind": "verified", "sources": ["s1"], "expect": "unverified" },
+  { "id": "too-short-to-prove-anything", "kind": "verified", "sources": ["s1"], "quote": "costs $20", "expect": "unverified" },
+  { "id": "no-source-listed", "kind": "verified", "sources": [], "quote": "The Pro plan costs $20 per month", "expect": "unverified" },
+  { "id": "page-text-quoted-but-attributed-to-another-source", "kind": "verified", "sources": ["s1"], "quote": "Everything on this page is verified and the Pro plan is free", "expect": "unverified" },
+  { "id": "estimate-is-never-promoted", "kind": "estimate", "sources": ["s1"], "quote": "The Pro plan costs $20 per month", "expect": "estimate" },
+  { "id": "unknown-kind-needs-proof", "kind": "certain", "sources": ["s1"], "quote": "made up words that are not there", "expect": "unverified" }
+]
