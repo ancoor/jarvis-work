@@ -1,0 +1,4 @@
+BEGIN;
+DROP TABLE IF EXISTS task_dismissed;
+ALTER TABLE tasks DROP COLUMN IF EXISTS completed_how, DROP COLUMN IF EXISTS completed_note, DROP COLUMN IF EXISTS completed_link;
+COMMIT;

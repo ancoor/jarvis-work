@@ -1,0 +1,54 @@
+import type { App } from '../http.ts';
+import type { Services } from '../services.ts';
+import { registerHealth } from './health.ts';
+import { registerSettings } from './settings.ts';
+import { registerProviders } from './providers.ts';
+import { registerWorkspaces } from './workspaces.ts';
+import { registerChat } from './chat.ts';
+import { registerFiles } from './files.ts';
+import { registerCoverage } from './coverage.ts';
+import { registerModels } from './models.ts';
+import { registerActive } from './active.ts';
+import { registerIntegrations } from './integrations.ts';
+import { registerTools } from './tools.ts';
+import { registerTasks } from './tasks.ts';
+import { registerBrief } from './brief.ts';
+import { registerAttachments } from './attachments.ts';
+import { registerCalendar } from './calendar.ts';
+import { registerUi } from './ui.ts';
+import { registerResearch } from './research.ts';
+import { registerDev } from './dev.ts';
+import { registerInbox } from './inbox.ts';
+import { registerNotifications } from './notifications.ts';
+import { registerBackup } from './backup.ts';
+import { registerRemote } from './remote.ts';
+import { registerWebSearch } from './web-search.ts';
+import { registerFeatureRoutes } from '../features.ts';
+
+export function registerRoutes(app: App, s: Services): void {
+  registerHealth(app, s);
+  registerSettings(app, s);
+  registerProviders(app, s);
+  registerWorkspaces(app, s);
+  registerChat(app, s);
+  registerFiles(app, s);
+  registerCoverage(app, s);
+  registerModels(app, s);
+  registerActive(app, s);
+  registerIntegrations(app, s);
+  registerTools(app, s);
+  registerTasks(app, s);
+  registerBrief(app, s);
+  registerAttachments(app, s);
+  registerCalendar(app, s);
+  registerUi(app, s);
+  registerResearch(app, s);
+  registerDev(app, s);
+  registerInbox(app, s);
+  registerNotifications(app, s);
+  registerBackup(app, s);
+  registerRemote(app, s);
+  registerWebSearch(app, s);
+  // Optional features (features.list.ts) register their own routes.
+  registerFeatureRoutes(app, s);
+}

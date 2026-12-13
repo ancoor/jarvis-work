@@ -1,0 +1,144 @@
+/* "Speaking voice" section of the Voice panel (vp-). Tokens only. The section is a size container: the layout follows its own width, not the window's. */
+.vp-root { container-type: inline-size; display: flex; flex-direction: column; gap: var(--sp-3); padding: var(--sp-4); background: var(--surface-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); width: 100%; box-sizing: border-box; min-width: 0; }
+.vp-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap; }
+.vp-title { margin: 0; font-size: var(--fs-h4); font-weight: 600; color: var(--text-primary); text-transform: none; letter-spacing: 0; }
+.vp-summary { font-size: var(--fs-small); color: var(--text-secondary); }
+.vp-text { margin: 0; color: var(--text-secondary); font-size: var(--fs-body); }
+.vp-quiet { color: var(--text-muted); font-size: var(--fs-small); }
+
+.vp-root button { min-height: var(--touch); }
+.vp-root button.small { min-height: var(--touch); }
+
+/* Engine cards */
+.vp-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-3); }
+.vp-card { display: flex; flex-direction: column; align-items: stretch; gap: var(--sp-1); text-align: left; padding: var(--sp-3); background: var(--surface-primary); color: var(--text-primary); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); }
+.vp-card:hover { border-color: var(--border-strong); }
+/* Two different things, never mixed: the open card (neutral, a filled radio) and the engine in use (the only accent). */
+.vp-card.open { border-color: var(--border-strong); background: var(--surface-tertiary); }
+.vp-card.in-use { border-color: var(--brand-border); box-shadow: var(--glow); }
+.vp-radio { flex: none; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--border-strong); box-sizing: border-box; }
+.vp-card .vp-radio.live { border-color: var(--brand-primary); background: radial-gradient(circle, var(--brand-primary) 0 35%, transparent 40%); }
+/* The open card is told by a chevron (the section is open under it), never by the radio dot, which only says what is in use. */
+.vp-chev { display: inline-flex; color: var(--text-secondary); transition: transform var(--dur-fast) var(--ease); }
+.vp-card .vp-chev { transform: rotate(-90deg); }
+.vp-card.open .vp-chev { transform: none; color: var(--text-primary); }
+.vp-chev.up { transform: rotate(180deg); }
+.vp-model[aria-checked="true"] .vp-radio { border-color: var(--brand-primary); background: radial-gradient(circle, var(--brand-primary) 0 35%, transparent 40%); }
+.vp-card-top { display: flex; align-items: center; gap: var(--sp-2); }
+.vp-card-title { flex: 1; }
+.vp-card-title { font-weight: 600; font-size: var(--fs-body); }
+.vp-card-blurb { font-size: var(--fs-small); color: var(--text-secondary); }
+
+/* Status chips: words, never colour alone */
+.vp-chip { display: inline-flex; align-items: center; gap: var(--sp-1); padding: 2px var(--sp-2); border-radius: 999px; font-size: var(--fs-label); line-height: 1.4; white-space: nowrap; border: 1px solid var(--border-subtle); }
+.vp-chip-muted { color: var(--text-secondary); background: var(--surface-tertiary); }
+.vp-chip-info { color: var(--brand-hover); background: var(--brand-subtle); border-color: var(--brand-border); }
+.vp-chip-warn { color: var(--status-warning); background: color-mix(in srgb, var(--status-warning) 12%, var(--surface-primary)); border-color: color-mix(in srgb, var(--status-warning) 45%, transparent); }
+.vp-chip-ok { color: var(--status-success); background: color-mix(in srgb, var(--status-success) 14%, var(--surface-primary)); border-color: color-mix(in srgb, var(--status-success) 40%, transparent); }
+
+/* Notices and warnings: an icon and words */
+.vp-notice, .vp-warn, .vp-line { display: flex; align-items: flex-start; gap: var(--sp-2); font-size: var(--fs-small); color: var(--text-primary); }
+.vp-notice { padding: var(--sp-3); border-radius: var(--radius-md); background: var(--surface-primary); border: 1px solid var(--border-subtle); flex-wrap: wrap; }
+.vp-notice.warn { border-color: color-mix(in srgb, var(--status-warning) 45%, transparent); }
+.vp-notice.warn .icon, .vp-warn .icon { color: var(--status-warning); }
+.vp-notice.info .icon { color: var(--status-success); }
+.vp-notice .icon, .vp-warn .icon, .vp-line .icon { flex: none; margin-top: 1px; }
+.vp-notice-text { flex: 1 1 220px; display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-1); min-width: 0; }
+.vp-notice-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.vp-details { color: var(--text-secondary); overflow-wrap: anywhere; }
+.vp-details-toggle { display: inline-flex; align-items: center; gap: var(--sp-1); min-height: var(--touch) !important; padding: 0 var(--sp-2); margin-left: calc(var(--sp-2) * -1); background: transparent; border: 0; color: var(--text-secondary); font-size: var(--fs-small); font-weight: 400; text-decoration: none; }
+.vp-details-toggle:hover { color: var(--text-primary); }
+.vp-warn { padding: var(--sp-2) var(--sp-3); border-radius: var(--radius-sm); background: color-mix(in srgb, var(--status-warning) 10%, var(--surface-primary)); border: 1px solid color-mix(in srgb, var(--status-warning) 35%, transparent); }
+.vp-line.ok .icon { color: var(--status-success); }
+.vp-line.info .icon { color: var(--brand-primary); }
+
+/* The three steps: flat rows on dividers, like the rows above; only the step you are on has room to work in */
+.vp-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.vp-step { padding: var(--sp-3) 0; display: flex; flex-direction: column; gap: var(--sp-2); border-top: 1px solid var(--border-subtle); }
+.vp-step-head { display: flex; align-items: center; gap: var(--sp-2); min-height: 24px; }
+.vp-step-mark { flex: none; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid var(--border-strong); color: var(--text-secondary); }
+.vp-step.done .vp-step-mark { color: var(--status-success); border-color: color-mix(in srgb, var(--status-success) 50%, transparent); }
+.vp-step.now .vp-step-mark { border-color: var(--brand-primary); }
+.vp-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand-primary); }
+.vp-step-title { flex: 1; font-weight: 600; font-size: var(--fs-body); color: var(--text-primary); }
+.vp-step.next .vp-step-title { color: var(--text-secondary); font-weight: 500; }
+.vp-step-state { font-size: var(--fs-label); color: var(--text-secondary); }
+.vp-step.now .vp-step-state { color: var(--brand-hover); }
+.vp-step-summary { margin-left: 32px; font-size: var(--fs-small); color: var(--text-secondary); }
+.vp-step-body { margin-left: 32px; display: flex; flex-direction: column; gap: var(--sp-3); min-width: 0; }
+.vp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.vp-actions-end { margin-left: auto; }
+.vp-piper { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); flex-wrap: wrap; padding: var(--sp-3) 0; border-top: 1px solid var(--border-subtle); }
+.vp-cmd { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); padding: var(--sp-1) var(--sp-2); background: var(--background-primary); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); min-width: 0; }
+.vp-cmd code { display: block; padding: var(--sp-2) var(--sp-3); font-family: var(--font-mono); font-size: var(--fs-small); color: var(--text-primary); overflow-wrap: anywhere; min-width: 0; background: transparent; }
+.vp-cmd button { flex: none; }
+
+/* Models: a list on dividers, a ring only on the one chosen */
+.vp-models { display: flex; flex-direction: column; }
+.vp-model { display: flex; align-items: flex-start; gap: var(--sp-3); text-align: left; padding: var(--sp-3); background: transparent; color: var(--text-primary); border: 1px solid transparent; border-radius: var(--radius-md); }
+.vp-model + .vp-model { border-top: 1px solid var(--border-subtle); border-top-left-radius: 0; border-top-right-radius: 0; }
+.vp-model:hover { background: var(--surface-tertiary); }
+.vp-model[aria-checked="true"], .vp-model[aria-checked="true"] + .vp-model { border-top-color: transparent; }
+.vp-model[aria-checked="true"] { border-color: var(--brand-primary); box-shadow: inset 0 0 0 1px var(--brand-primary); border-radius: var(--radius-md); }
+.vp-model .vp-radio { margin-top: 3px; }
+.vp-model-text { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.vp-model-top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); flex-wrap: wrap; }
+.vp-model-name { font-weight: 600; }
+.vp-model-note { font-size: var(--fs-small); color: var(--text-secondary); }
+.vp-model-facts { font-size: 13px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+
+/* Voices: 44 px chips, a play button each */
+.vp-voices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); }
+.vp-voice { display: flex; align-items: stretch; min-height: var(--touch); background: var(--surface-secondary); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); overflow: hidden; min-width: 0; }
+.vp-voice.on { border-color: var(--brand-border); background: var(--brand-subtle); }
+.vp-voice.on .vp-voice-pick:hover { background: transparent; }
+.vp-voice-pick { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-1); padding: 0 var(--sp-3); background: transparent; border: 0; color: var(--text-primary); text-align: left; border-radius: 0; }
+.vp-voice-pick:hover { background: var(--surface-tertiary); }
+.vp-voice-name { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vp-voice-state { position: relative; display: inline-flex; align-items: center; gap: var(--sp-1); font-size: var(--fs-label); color: var(--brand-hover); white-space: nowrap; }
+.vp-hint { margin: 0; font-size: var(--fs-small); color: var(--text-secondary); }
+.vp-voice.playing { border-color: var(--border-strong); background: var(--surface-tertiary); }
+.vp-voice.playing .vp-voice-state, .vp-voice.preparing .vp-voice-state { color: var(--text-primary); }
+.vp-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+.vp-eq i { display: block; width: 3px; height: 100%; background: var(--brand-primary); border-radius: 1px; transform-origin: bottom; animation: vp-eq 0.9s var(--ease) infinite alternate; }
+.vp-eq i:nth-child(2) { animation-delay: 0.2s; } .vp-eq i:nth-child(3) { animation-delay: 0.4s; }
+@keyframes vp-eq { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
+.vp-spin { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--border-strong); border-top-color: var(--brand-primary); animation: vp-turn 0.8s linear infinite; }
+@keyframes vp-turn { to { transform: rotate(360deg); } }
+.vp-voice-play { flex: none; width: var(--touch); display: inline-flex; align-items: center; justify-content: center; background: var(--surface-tertiary); border: 0; border-left: 1px solid var(--border-strong); color: var(--text-primary); border-radius: 0; padding: 0; }
+.vp-voice-play:hover { background: var(--surface-tertiary); color: var(--brand-hover); }
+.vp-voice-play[aria-pressed="true"] { background: var(--brand-subtle); color: var(--brand-hover); }
+.vp-voice-pick:focus-visible, .vp-voice-play:focus-visible { border-radius: var(--radius-sm); position: relative; z-index: 1; }
+
+/* Footer: the credit line, then the remove row on its own */
+.vp-foot { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-2); padding-top: var(--sp-3); border-top: 1px solid var(--border-subtle); }
+.vp-credit { margin: 0; font-size: var(--fs-label); color: var(--text-secondary); }
+.vp-remove { min-height: var(--touch); margin-top: var(--sp-2); }
+.vp-confirm { display: flex; flex-direction: column; gap: var(--sp-2); align-self: stretch; padding: var(--sp-3); border: 1px solid color-mix(in srgb, var(--status-danger) 45%, transparent); border-radius: var(--radius-md); background: color-mix(in srgb, var(--status-danger) 8%, var(--surface-secondary)); }
+.vp-confirm p { margin: 0; font-size: var(--fs-small); color: var(--text-primary); }
+.vp-confirm-actions { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+.vp-danger { min-height: var(--touch); padding: 8px 16px; font-weight: 600; color: var(--text-primary); background: color-mix(in srgb, var(--status-danger) 30%, var(--surface-secondary)); border: 1px solid var(--status-danger); border-radius: var(--radius-sm); }
+.vp-danger:hover { background: color-mix(in srgb, var(--status-danger) 45%, var(--surface-secondary)); }
+
+@container (max-width: 560px) {
+  /* Two chips to a row: the name on top and what it is (Selected, Playing, Preparing) on a second line, in words. */
+  .vp-voice-pick { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; }
+  .vp-voice-state { gap: 4px; }
+  .vp-cards { grid-template-columns: minmax(0, 1fr); }
+  .vp-cmd { flex-direction: column; align-items: stretch; padding: var(--sp-2); }
+  .vp-cmd code { overflow-wrap: break-word; word-break: normal; }
+  .vp-voices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vp-step-summary, .vp-step-body { margin-left: 0; }
+  .vp-actions > button, .vp-notice-actions > button { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) { .vp-root *, .vp-root *::before, .vp-root *::after { transition: none !important; animation: none !important; } }
+
+/* The rest of the Voice panel, seen next to the new section: each switch row is a title with its explanation on its own line (they ran together), and the panel header sits on one baseline. */
+.voice-panel .voice-row > span { color: var(--text-primary); }
+.voice-panel .voice-row > span > .muted { display: block; margin-top: var(--sp-1); font-size: var(--fs-small); color: var(--text-secondary); }
+.voice-panel .voice-row > span > .voice-note { display: block; margin-top: var(--sp-1); }
+.voice-panel-head b { font-size: var(--fs-h3); font-weight: 600; }
+
+/* The older Teach block reads like the new section: same heading size, its own divider, and no second filled button. */
+.voice-panel .voice-teach { border-top: 1px solid var(--border-subtle); padding-top: var(--sp-4); }
+.voice-panel .voice-teach-title { font-size: var(--fs-h4); font-weight: 600; }

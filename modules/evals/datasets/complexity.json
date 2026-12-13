@@ -1,0 +1,14 @@
+[
+  { "id": "greeting", "text": "hi, how are you?", "expect": "simple" },
+  { "id": "fact", "text": "what is the capital of France?", "expect": "simple" },
+  { "id": "small-talk-weather", "text": "it's raining again today", "expect": "simple" },
+  { "id": "debug", "text": "Can you debug this stack trace for me?", "expect": "complex" },
+  { "id": "design", "text": "Design a schema for a booking system", "expect": "complex" },
+  { "id": "compare", "text": "compare Postgres versus MySQL for this", "expect": "complex" },
+  { "id": "code-fence", "text": "why does this fail?\n```js\nfoo()\n```", "expect": "complex" },
+  { "id": "write-code", "text": "write a function that merges two sorted lists", "expect": "complex" },
+  { "id": "plan", "text": "make a plan for my trip next month", "expect": "complex" },
+  { "id": "step-by-step", "text": "explain it step by step", "expect": "complex" },
+  { "id": "reminder", "text": "remind me to call Sam tomorrow", "expect": "simple" },
+  { "id": "joke", "text": "tell me a joke", "expect": "simple" }
+]
